@@ -99,7 +99,7 @@ has_member_function :: size<C> :: value
 
 作成したマクロは
 
-`HAS_MEMBER_FUNCTION(FunctionName, UniqueID, ...)`
+`LEICO_CPP_UTILITY_HAS_MEMBER_FUNCTION(FunctionName, UniqueID, ...)`
 
 と2つ以上の引数をとります。
 
@@ -111,7 +111,7 @@ has_member_function :: size<C> :: value
 
 * 検証するクラス `C`
 * 検証するメンバ関数 `test_func()` 
-* 生成する際のマクロ`HAS_MEMBER_FUNCTION(test_func, 01, )` 
+* 生成する際のマクロ`LEICO_CPP_UTILITY_HAS_MEMBER_FUNCTION(test_func, 01, )` 
 
 とした場合、生成されるメタ関数、及びそれを利用する方法は
 
@@ -127,8 +127,8 @@ test_func01<C> :: value // check C :: test_func()
 サンプルコードでは
 
 ```cpp
-  HAS_MEMBER_FUNCTION( at, , 0 );           // example -> std :: vector<...>.at(...)
-  HAS_MEMBER_FUNCTION( fx, A_B, A(), B() ); // example -> check C.fx(...)
+  LEICO_CPP_UTILITY_HAS_MEMBER_FUNCTION( at, , 0 );           // example -> std :: vector<...>.at(...)
+  LEICO_CPP_UTILITY_HAS_MEMBER_FUNCTION( fx, A_B, A(), B() ); // example -> check C.fx(...)
 ```
 
 このように利用しています。

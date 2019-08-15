@@ -33,6 +33,24 @@ namespace myspace{
 
 generates `myspace :: value_type<T> :: value` , returned `true` when exists `T :: value_type`.
 
+Recommended : if you make new meta function, reuse `namespace leico_cpp_utility :: has_member_type`.
+example, create type meta function
+
+```cpp
+namespace leico_cpp_utility{
+namespace has_member_type{
+  LEICO_CPP_UTILITY_HAS_MEMBER_TYPE( type )
+}
+}
+```
+
+and you can use it like:
+
+```cpp
+namespace has_member_type = leico_cpp_utility :: has_member_type;
+has_member_type :: type<AnyClass> :: value;
+```
+
 
 ## 簡単な解説
 
@@ -96,4 +114,13 @@ int main(int argc, const char * argv[]) {
 
   return 0;
 }
+```
+
+実行結果
+
+```
+false
+true
+false
+true
 ```

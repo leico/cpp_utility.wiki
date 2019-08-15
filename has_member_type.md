@@ -68,3 +68,32 @@ class Type {
 今回の例を`has_member_type` 名前空間で展開すると
 `has_member_type :: Type<T>` が生まれ、`T :: Type` 型が存在すれば
 `has_member_type :: Type<T> :: value` の結果として `true` が帰ってくる。
+
+### example
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <list>
+#include "has_member_type.h" 
+
+struct dummy{};
+
+void print( const bool value ){ 
+  std :: cout << std :: boolalpha << value << std :: endl;
+}
+
+
+int main(int argc, const char * argv[]) {
+
+  namespace has_member_type = leico_cpp_utility :: has_member_type;
+
+  print( has_member_type :: value_type< dummy                > :: value ); //false
+  print( has_member_type :: value_type< std :: vector< int > > :: value ); //true
+
+  print( has_member_type :: iterator< dummy               > :: value ); //false
+  print( has_member_type :: iterator< std :: list< char > > :: value ); //true
+
+  return 0;
+}
+```
